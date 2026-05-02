@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meritto R&D — April · Q1 FY 26-27 Shipped Items</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f7f8fa;
+  color: #111827;
+  line-height: 1.5;
+  padding: 24px 28px 60px;
+  font-size: 14px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #8b5cf6 100%);
+  border-radius: 16px;
+  padding: 26px 30px;
+  color: white;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40%; right: -10%;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero .eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+  line-height: 1.25;
+  color: white;
+}
+.hero .lead {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.92);
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+/* Summary stats */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.summary-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.summary-card:hover { border-color: #6366f1; transform: translateY(-1px); box-shadow: 0 4px 12px -4px rgba(99,102,241,0.18); }
+.summary-card:active { transform: translateY(0); }
+.summary-card.is-star { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; }
+.summary-card.is-star:hover { border-color: #f59e0b; }
+.summary-card .label { font-size: 10px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; font-weight: 600; }
+.summary-card .value { font-size: 22px; font-weight: 700; color: #111827; }
+.summary-card .meta { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+
+/* Section heads */
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 24px 0 12px;
+}
+.section-title .sub { font-size: 12px; color: #6b7280; font-weight: 400; margin-left: 6px; }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #e5e7eb;
+  margin: 24px 0 18px;
+}
+.tab {
+  padding: 11px 18px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  user-select: none;
+  margin-bottom: -1px;
+}
+.tab:hover { color: #111827; }
+.tab.active { color: #4f46e5; border-bottom-color: #4f46e5; font-weight: 600; }
+.tab .tab-count { background: #f3f4f6; color: #6b7280; font-size: 11px; padding: 1px 7px; border-radius: 10px; margin-left: 6px; font-weight: 600; }
+.tab.active .tab-count { background: #eef2ff; color: #4f46e5; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* Star tab cards */
+.star-tab-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+/* Global filter bar */
+.global-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.global-filter-bar .gf-label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+.global-filter-bar .gf-hint { font-size: 11px; color: #9ca3af; margin-left: auto; }
+.star-feature-card {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #fcd34d;
+  border-radius: 14px;
+  padding: 20px 22px;
+  position: relative;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.star-feature-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -10px rgba(245, 158, 11, 0.4); }
+.star-feature-card .sf-star { position: absolute; top: 16px; right: 18px; font-size: 22px; color: #f59e0b; }
+.star-feature-card .sf-meta { font-size: 11px; font-weight: 700; color: #92400e; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+.star-feature-card .sf-title { font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 10px; padding-right: 36px; line-height: 1.35; }
+.star-feature-card .sf-desc { font-size: 13px; color: #4b5563; margin-bottom: 12px; line-height: 1.6; }
+.star-feature-card .sf-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.star-feature-card .sf-more { background: rgba(255,255,255,0.7); padding: 12px 14px; border-radius: 8px; border-left: 3px solid #f59e0b; font-size: 12.5px; color: #374151; line-height: 1.6; }
+.star-feature-card .sf-more h5 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #92400e; margin: 10px 0 4px; font-weight: 700; }
+.star-feature-card .sf-more h5:first-child { margin-top: 0; }
+.star-feature-card .sf-more ul { margin: 4px 0 6px 18px; }
+.star-feature-card .sf-more li { margin-bottom: 3px; }
+.star-feature-card .sf-more p { margin-bottom: 6px; }
+.star-feature-card .sf-more .quote { font-style: italic; color: #92400e; padding: 6px 10px; background: white; border-radius: 4px; border-left: 2px solid #f59e0b; margin: 4px 0; font-size: 12px; }
+
+/* Strengthening Journey cards */
+.journey-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.journey-card:hover { border-color: #c7d2fe; box-shadow: 0 1px 3px rgba(99,102,241,0.08); }
+.journey-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.journey-title { font-size: 14.5px; font-weight: 700; color: #111827; line-height: 1.35; }
+.journey-takeaway {
+  font-size: 12.5px;
+  color: #4f46e5;
+  font-weight: 500;
+  margin-top: 6px;
+  background: #eef2ff;
+  padding: 7px 11px;
+  border-radius: 5px;
+  display: inline-block;
+  line-height: 1.5;
+}
+.journey-tag { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: #f3f4f6; color: #4b5563; font-weight: 500; white-space: nowrap; }
+.journey-timeline {
+  position: relative;
+  padding-left: 8px;
+  margin-top: 8px;
+}
+.journey-timeline::before {
+  content: '';
+  position: absolute;
+  left: 14px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, #c7d2fe, #ddd6fe, #fed7aa);
+  border-radius: 2px;
+}
+.journey-step {
+  position: relative;
+  padding: 5px 0 9px 36px;
+}
+.journey-step::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 9px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: white;
+  border: 2.5px solid #6366f1;
+  z-index: 1;
+}
+.journey-step.s-feat::before { border-color: #8b5cf6; }
+.journey-step.s-enh::before  { border-color: #6366f1; }
+.journey-step.s-fix::before  { border-color: #f97316; }
+.journey-step.s-ux::before   { border-color: #10b981; }
+.step-meta { font-size: 11px; color: #6b7280; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.step-title { font-size: 12.5px; font-weight: 600; color: #111827; margin-top: 2px; }
+.step-desc { font-size: 11.5px; color: #6b7280; line-height: 1.5; margin-top: 2px; }
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 13px;
+  background: white;
+  transition: border-color 0.15s;
+}
+.search-box:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12); }
+.date-select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 12px;
+  background: white;
+  color: #4b5563;
+  cursor: pointer;
+  font-weight: 500;
+  font-family: inherit;
+}
+.date-select:hover { border-color: #6366f1; }
+.date-select:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12); }
+.filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-pill {
+  padding: 7px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: white;
+  cursor: pointer;
+  font-size: 12px;
+  color: #4b5563;
+  font-weight: 500;
+  transition: all 0.15s;
+  user-select: none;
+}
+.filter-pill:hover { border-color: #6366f1; color: #4f46e5; }
+.filter-pill.active { background: #4f46e5; color: white; border-color: #4f46e5; }
+.filter-pill .count { opacity: 0.7; margin-left: 5px; font-size: 11px; }
+.filter-pill.active .count { opacity: 0.9; }
+.filter-pill.star-pill { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+.filter-pill.star-pill:hover { background: #fef3c7; }
+.filter-pill.star-pill.active { background: #f59e0b; border-color: #f59e0b; color: white; }
+
+.legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 9px 13px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 11px; color: #4b5563; margin-bottom: 18px; }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid; background: white; flex-shrink: 0; }
+
+/* Mega-module accordion */
+.mega-module {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.mega-module:hover { box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.mega-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+  gap: 10px;
+}
+.mega-header:hover { background: #fafafa; }
+.mega-title { font-size: 15px; font-weight: 600; color: #111827; display: flex; align-items: center; gap: 12px; }
+.mega-icon {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: white;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.mega-meta { display: flex; gap: 6px; align-items: center; font-size: 12px; color: #6b7280; flex-wrap: wrap; justify-content: flex-end; }
+.mega-meta .total-count { font-weight: 600; color: #4b5563; padding-right: 4px; }
+.badge-mini {
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.b-feat { background: #ede9fe; color: #6d28d9; }
+.b-enh  { background: #e0e7ff; color: #3730a3; }
+.b-fix  { background: #ffedd5; color: #9a3412; }
+.b-ux   { background: #d1fae5; color: #065f46; }
+.b-star { background: #fef3c7; color: #92400e; }
+
+.chevron { transition: transform 0.25s; color: #9ca3af; font-size: 12px; margin-left: 4px; }
+.mega-module.collapsed .chevron { transform: rotate(-90deg); }
+.mega-module.collapsed .mega-body { display: none; }
+
+.mega-body { padding: 4px 0 12px; border-top: 1px solid #f3f4f6; background: #fcfcfd; }
+
+.sub-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 11px 18px 9px;
+  border-bottom: 1px dashed #e5e7eb;
+}
+.sub-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  font-size: 11px;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.sub-chip:hover { border-color: #6366f1; color: #4f46e5; }
+.sub-chip .sub-count { background: #f3f4f6; padding: 1px 6px; border-radius: 4px; margin-left: 4px; font-size: 10px; color: #6b7280; }
+.sub-chip.active { background: #4f46e5; color: white; border-color: #4f46e5; }
+.sub-chip.active .sub-count { background: rgba(255,255,255,0.25); color: white; }
+
+.sub-module {
+  margin: 8px 12px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #f3f4f6;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.sub-module:hover { border-color: #e5e7eb; }
+.sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  cursor: pointer;
+  user-select: none;
+  background: #fafafa;
+  transition: background 0.15s;
+}
+.sub-header:hover { background: #f3f4f6; }
+.sub-title { font-size: 12.5px; font-weight: 600; color: #374151; display: flex; align-items: center; gap: 8px; }
+.sub-meta { display: flex; gap: 5px; align-items: center; font-size: 11px; color: #9ca3af; }
+.sub-module.collapsed .sub-body { display: none; }
+.sub-module.collapsed .chevron { transform: rotate(-90deg); }
+.sub-body { padding: 4px 0; }
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 100px 4px 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  position: relative;
+  transition: background 0.1s;
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-item:hover { background: #fafafa; }
+.timeline-item.hidden { display: none; }
+.timeline-item.starred { background: linear-gradient(90deg, #fffbeb 0%, transparent 70%); }
+.timeline-item.starred:hover { background: linear-gradient(90deg, #fef3c7 0%, #fafafa 70%); }
+
+.t-date { font-size: 11px; color: #6b7280; font-weight: 500; white-space: nowrap; padding-top: 2px; }
+.t-rail { width: 2px; background: #e5e7eb; position: relative; margin: 0 auto; }
+.t-rail::before {
+  content: '';
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: white;
+  border: 2.5px solid #6366f1;
+  top: 4px; left: 50%;
+  transform: translateX(-50%);
+}
+.timeline-item.kind-feat .t-rail::before { border-color: #8b5cf6; }
+.timeline-item.kind-enh  .t-rail::before { border-color: #6366f1; }
+.timeline-item.kind-fix  .t-rail::before { border-color: #f97316; }
+.timeline-item.kind-ux   .t-rail::before { border-color: #10b981; }
+.timeline-item.starred .t-rail::before { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.18); }
+
+.t-content { min-width: 0; }
+.t-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+  line-height: 1.4;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.t-title .star-mark { font-size: 14px; color: #f59e0b; margin-top: -1px; }
+.t-desc { font-size: 12.5px; color: #4b5563; margin-bottom: 6px; line-height: 1.55; }
+.t-tags { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.tag { padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+.tag.feat { background: #ede9fe; color: #6d28d9; }
+.tag.enh  { background: #e0e7ff; color: #3730a3; }
+.tag.fix  { background: #ffedd5; color: #9a3412; }
+.tag.ux   { background: #d1fae5; color: #065f46; }
+.tag.custom { background: #fef3c7; color: #92400e; }
+.tag.star { background: #fde68a; color: #92400e; }
+
+.more-link {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.more-link:hover { color: #3730a3; text-decoration: underline; }
+.more-content {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: #fafafa;
+  border-left: 3px solid #6366f1;
+  border-radius: 0 6px 6px 0;
+  font-size: 12.5px;
+  color: #374151;
+  line-height: 1.6;
+}
+.more-content.open { display: block; }
+.more-content h5 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; margin: 10px 0 4px; font-weight: 700; }
+.more-content h5:first-child { margin-top: 0; }
+.more-content ul { margin: 4px 0 6px 18px; }
+.more-content li { margin-bottom: 3px; }
+.more-content p { margin-bottom: 6px; }
+.more-content .quote { font-style: italic; color: #4f46e5; padding: 6px 10px; background: white; border-radius: 4px; border-left: 2px solid #6366f1; margin: 4px 0; font-size: 12px; }
+.timeline-item.starred .more-content { background: #fffdf5; border-left-color: #f59e0b; }
+.timeline-item.starred .more-content .quote { border-left-color: #f59e0b; color: #92400e; }
+
+.empty { padding: 36px; text-align: center; color: #9ca3af; font-size: 13px; }
+footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 11px; color: #9ca3af; text-align: center; }
+footer .sign { margin-bottom: 6px; color: #4b5563; font-weight: 500; }
+
+@media (max-width: 640px) {
+  body { padding: 16px 14px 40px; }
+  .timeline-item { grid-template-columns: 80px 4px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">R&amp;D Sprint Recap · Q1 FY 26-27</div>
+  <h1>R&amp;D — April · Q1 FY 26-27 Shipped Items</h1>
+  <div class="lead">Across three release cycles between 13 March and 27 April 2026, we shipped 69 updates — net-new features, deep enhancements, and corner-case fixes. The detail below shows how each module is being strengthened, release after release.</div>
+</div>
+
+<div class="global-filter-bar">
+  <span class="gf-label">Release</span>
+  <select class="date-select" id="dateFilter">
+    <option value="all">All release dates</option>
+    <option value="2026-04-02">Newsletter · 2 Apr 2026</option>
+    <option value="2026-04-15">Newsletter · 15 Apr 2026</option>
+    <option value="2026-04-27">Newsletter · 27 Apr 2026</option>
+  </select>
+  <span class="gf-hint">Score cards and tabs below reflect this selection</span>
+</div>
+
+<div class="summary-grid" id="summaryGrid"></div>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" data-tab="all">All Updates<span class="tab-count" id="allCount"></span></div>
+  <div class="tab" data-tab="stars">★ Star Updates<span class="tab-count" id="starCount"></span></div>
+  <div class="tab" data-tab="journey">Capability Build-Up<span class="tab-count" id="journeyCount"></span></div>
+</div>
+
+<div class="tab-pane" id="pane-stars">
+  <div style="font-size:12.5px;color:#6b7280;margin-bottom:14px;line-height:1.55">The standout shipments of the cycle — features that meaningfully change how teams or applicants experience Meritto.</div>
+  <div class="star-tab-grid" id="starTabContainer"></div>
+</div>
+
+<div class="tab-pane" id="pane-journey">
+  <div style="font-size:12.5px;color:#6b7280;margin-bottom:14px;line-height:1.55">No update ships in isolation. Below are the cross-release threads — how related items in one cycle add up to a stronger module.</div>
+  <div id="journeyContainer"></div>
+</div>
+
+<div class="tab-pane active" id="pane-all">
+  <div class="controls">
+    <input type="text" class="search-box" id="searchBox" placeholder="Search title, description, or sub-module…">
+    <div class="filter-group" id="kindFilters"></div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="border-color:#8b5cf6"></span>Feature</div>
+    <div class="legend-item"><span class="legend-dot" style="border-color:#6366f1"></span>Enhancement</div>
+    <div class="legend-item"><span class="legend-dot" style="border-color:#f97316"></span>Fix</div>
+    <div class="legend-item"><span class="legend-dot" style="border-color:#10b981"></span>UX Polish</div>
+    <div class="legend-item" style="margin-left:auto"><span class="tag star">★ STAR</span> = standout delivery this cycle</div>
+  </div>
+  <div id="modulesContainer"></div>
+</div>
+
+<footer>
+  <div class="sign">Onwards and upwards. — Team R&amp;D</div>
+  <div>Sourced from: Product Newsletter (2 Apr 2026) · Product Newsletter (15 Apr 2026) · Product Newsletter (27 Apr 2026)</div>
+</footer>
+
+<script>
+// ========== DATA ==========
+// `more` field carries the original newsletter content (Why this matters, How it works, Key highlights, etc.) — shown when user clicks "Read full details"
+const DATA = [
+  // Application & Post-Application
+  { id:'ap-tat', module:'Application & Post-Application', sub:'Application Manager', kind:'feat', date:'2026-04-02',
+    title:'Application Process TAT — Measure What Matters',
+    desc:'Up to 10 TAT processes per account; track time between Start and End application stages. One-time non-editable values across listings, filters, exports.',
+    more:`<h5>What's New?</h5>
+      <p>Process TAT is now available under Account Setup, allowing admins to:</p>
+      <ul>
+        <li>Define up to 10 TAT processes per account</li>
+        <li>Track time between a Start Application Stage → End Application Stage</li>
+        <li>Apply configurations across single, multiple, or all forms</li>
+        <li>Ensure one-time calculation (captured when End Stage is reached first)</li>
+        <li>Maintain non-editable, consistent TAT values</li>
+      </ul>
+      <h5>Why It Matters</h5>
+      <ul>
+        <li>Identify bottlenecks faster — know exactly where delays occur</li>
+        <li>Compare performance across processes/forms</li>
+        <li>Reliable data — once calculated, TAT remains unchanged across listings, filters, and exports</li>
+      </ul>
+      <h5>Where Can You Use It?</h5>
+      <ul>
+        <li>Track Application Submitted → Documents Verified to measure verification timelines</li>
+        <li>Analyse Counselling Done → Fee Paid to identify delays</li>
+      </ul>` },
+  { id:'ap-paylink', module:'Application & Post-Application', sub:'Payment', kind:'feat', date:'2026-04-02', custom:true,
+    title:'Payment Link Expiry — 15-min Lock (Graphic Era)',
+    desc:'Once one user generates a payment link for a student, no other user can create a duplicate for 15 minutes — prevents attribution failures and duplicate links.' },
+  { id:'ap-print', module:'Application & Post-Application', sub:'FormDesk', kind:'ux', date:'2026-04-02', custom:true,
+    title:'Print Application Form Removal (AJK College)',
+    desc:'Hardcoded suppression of the Print option after submission, scoped to AJK.' },
+  { id:'ap-regnum', module:'Application & Post-Application', sub:'Application Manager', kind:'fix', date:'2026-04-02',
+    title:'Registration Number Generation on Offline Payment Approval',
+    desc:'Offline payment approvals were not triggering registration number generation. Now aligned with the online flow — consistent across both payment modes.' },
+  { id:'ap-getapi', module:'Application & Post-Application', sub:'Developer Portal API', kind:'fix', date:'2026-04-02',
+    title:'Get Application Details API — 400 Bad Request',
+    desc:'API was returning 400 when no dynamic field configuration existed for a college. System now gracefully handles missing dynamic field setup.' },
+  { id:'ap-redir', module:'Application & Post-Application', sub:'FormDesk', kind:'fix', date:'2026-04-02',
+    title:'Part Redirection Issue in Forms',
+    desc:'When a part had an end date configured, redirect logic terminated early. Logic now continues evaluating conditions even with end date set.' },
+  { id:'ap-recmail', module:'Application & Post-Application', sub:'FormDesk', kind:'fix', date:'2026-04-02',
+    title:'Recommendation Email Not Triggered',
+    desc:'For part-wise form recommendations, on-page trigger was not firing when the relevant field sat in the last stage. Now fires correctly on part completion.' },
+  { id:'ap-multi', module:'Application & Post-Application', sub:'Application Manager', kind:'fix', date:'2026-04-15',
+    title:'Multi-Select Course Preference Filtering',
+    desc:'"Equals" was using exact-match instead of inclusive logic; "Does not equal" was incorrectly including multi-value records. Both now use inclusive matching.',
+    more:`<h5>What was happening</h5>
+      <p>We identified issues in filtering logic for the multi-select "Research Area / Course Preference" field. The system was evaluating filters using exact match conditions instead of inclusive logic. As a result, applicants with multiple selected values were not being considered correctly in "equals" scenarios, and "does not equal" conditions were incorrectly including multi-select records instead of isolating records with no selection.</p>
+      <h5>What is fixed</h5>
+      <p>The filtering logic has been updated to handle multi-select fields using inclusive matching. "Equals" now returns all applicants who have selected the specified value, whether individually or as part of multiple selections. "Does not equal" now correctly excludes applicants with any of the specified values and returns only those with no matching selections.</p>` },
+  { id:'ap-pin', module:'Application & Post-Application', sub:'FormDesk', kind:'fix', date:'2026-04-15',
+    title:'Alphanumeric Pincode Handling',
+    desc:'Pincode field was rejecting alphanumeric input despite field config allowing it — blocked international applicants. Validation now respects the config.' },
+  { id:'ap-edit', module:'Application & Post-Application', sub:'Application Manager', kind:'fix', date:'2026-04-15',
+    title:'Application Data Not Reflecting After Edit',
+    desc:'Edits made via "Edit Application" were captured in timeline but not in Application Manager when opened in multiple tabs. Multi-tab handling improved.' },
+  { id:'ap-cs', module:'Application & Post-Application', sub:'Application Manager', kind:'fix', date:'2026-04-15',
+    title:'Application Filter Issue with Country/State (+91-)',
+    desc:'Filters using "+91-" master data format returned no results. Filter logic now supports this master data format.' },
+  { id:'ap-sap', module:'Application & Post-Application', sub:'Student Admission Portal', kind:'fix', date:'2026-04-15',
+    title:'Verify Button Visible on Mobile but Not Web (SAP)',
+    desc:'For an international client with all OTP flows disabled, Verify still showed on mobile SAP. Condition handling for international numbers corrected.' },
+  { id:'ap-offer', module:'Application & Post-Application', sub:'Document Template', kind:'fix', date:'2026-04-27',
+    title:'Offer Letter Missing in Bulk Document Download',
+    desc:'Templates (e.g. Offer Letter) were visible in single-document view but missing in bulk download when the same template was mapped under multiple conditions. Mapping logic corrected.',
+    more:`<h5>Task Description</h5>
+      <p>An inconsistency was observed where certain document templates (e.g., Offer Letter) were visible in the single document view but missing in bulk document downloads. The issue occurred when the same template was mapped under multiple conditions, leading to incorrect handling during view and document download.</p>
+      <h5>Resolution</h5>
+      <p>The mapping logic has been corrected to ensure templates are consistently included in bulk downloads, even when configured across multiple conditions.</p>` },
+
+  // CRM & Marketing
+  { id:'crm-personalize', module:'CRM & Marketing', sub:'Lead Profile', kind:'feat', date:'2026-04-02', star:true,
+    title:'Personalized Workspace — Lead Profile Customization (Tabs, Actions, Cards)',
+    desc:'A new Customize Preference (slider icon, top-left of Lead Profile) puts layout control directly in the user\'s hands. Reorder tabs, pin up to 3 actions to the top bar, and set info cards to load Expanded or Collapsed.',
+    more:`<h5>Use case</h5>
+      <p>Every counselor and team has a unique workflow. A "one-size-fits-all" lead profile means users often spend unnecessary time searching for the specific tabs they use most, digging through dropdowns for their most frequent actions, or scrolling past irrelevant information cards. For example, a counselor whose primary job is calling might need the "Timeline" and "Call" action front-and-center, while an evaluator might prioritize "Notes" and "Applicant Details".</p>
+      <h5>Solution</h5>
+      <p>We have introduced a new Customize Preference configuration (accessible via the slider icon at the top left of the Lead Profile) that puts layout control directly in the user's hands. With a simple drag-and-drop editor, users can now:</p>
+      <ul>
+        <li><strong>Reorder Tabs:</strong> Rearrange the horizontal navigation menu so their most critical tabs appear first.</li>
+        <li><strong>Pin Actions:</strong> Move up to 3 of their most frequently used tasks from the "Sidebar Actions" to the "Head Actions" top bar for instant, one-click access.</li>
+        <li><strong>Manage Info Cards:</strong> Reorder the left-panel applicant information widgets and set specific cards to load fully "Expanded" or "Collapsed" by default.</li>
+      </ul>
+      <h5>Benefit</h5>
+      <ul>
+        <li><strong>Increased Efficiency:</strong> Drastically reduces "click fatigue" and time spent navigating the profile, allowing counselors to perform their core tasks faster.</li>
+        <li><strong>Personalized Focus:</strong> Users can hide or collapse secondary information, reducing visual clutter and keeping their attention solely on what matters to their specific role.</li>
+        <li><strong>Smoother Workflow:</strong> By bringing preferred actions and tabs to the forefront, the CRM adapts to the user's natural workflow rather than forcing the user to adapt to the CRM.</li>
+      </ul>` },
+  { id:'crm-datefilter', module:'CRM & Marketing', sub:'Lead Manager + Opportunity Manager', kind:'enh', date:'2026-04-02', star:true,
+    title:'Dynamic Date Filtering with Last/Next N Days',
+    desc:'Last/Next N Days now usable with Before/After operators across date fields. Filters auto-update daily — no more static date ranges or manual edits.',
+    more:`<h5>Why this matters for you</h5>
+      <ul>
+        <li>Filters auto-update daily, no manual edits needed.</li>
+        <li>Target students at the right stage of their journey.</li>
+      </ul>
+      <h5>Use Cases</h5>
+      <ul>
+        <li><strong>Fresh Leads Follow-up:</strong> Target students who registered in the last 3–7 days for quick counseling.</li>
+        <li><strong>Application Deadline Nudges:</strong> Identify students with deadlines in the next 5 days and send reminders.</li>
+        <li><strong>Inactive Student Re-engagement:</strong> Filter students with no activity in the last 30 days and trigger campaigns.</li>
+        <li><strong>Archive leads in your DB:</strong> Filter leads that are registered before 1 year, and no activity in past 6 months.</li>
+      </ul>
+      <p class="quote">No more chasing dates or updating filters daily. With Last/Next N Days supported in Before/After operators in date filters, your targeting stays fresh, relevant, and perfectly aligned with real-time user activity.</p>` },
+  { id:'crm-tr1', module:'CRM & Marketing', sub:'Webhook', kind:'enh', date:'2026-04-02',
+    title:'Trigger Optimization — Payment Approved → "Application Fee Paid"',
+    desc:'Standardised and renamed for clarity. Real-time execution preserved; clearer naming across webhook configuration panels and API logs.' },
+  { id:'crm-tr2', module:'CRM & Marketing', sub:'Webhook', kind:'enh', date:'2026-04-02',
+    title:'Trigger Optimization — Token Fee → "Token Fee Paid"',
+    desc:'Same standardisation pattern applied to the Token Fee trigger. Improves naming consistency and webhook visibility.' },
+  { id:'crm-gads', module:'CRM & Marketing', sub:'Google Offline Conversions', kind:'feat', date:'2026-04-02',
+    title:'Enhanced Conversions for Google Offline Tracking',
+    desc:'Track offline conversions even without GCLID. Meritto securely sends hashed email and/or mobile to Google Ads — higher conversion match rates.',
+    more:`<h5>What's New</h5>
+      <ul>
+        <li>No dependency on GCLID</li>
+        <li>Higher conversion match rates</li>
+        <li>Secure, privacy-safe data sharing</li>
+        <li>Simple toggle in Automation</li>
+      </ul>
+      <h5>How to Use</h5>
+      <p>Enable "Enhanced Conversions" in the Google Offline Conversion node in the Automation and select:</p>
+      <ul>
+        <li>Email</li>
+        <li>Mobile</li>
+        <li>Or both (recommended)</li>
+      </ul>` },
+  { id:'crm-substage', module:'CRM & Marketing', sub:'Reports & Dashboard', kind:'fix', date:'2026-04-02',
+    title:'Application Sub-Stage Handling',
+    desc:'Sub-stage adds were defaulting to root ID; underlying query also misfired. Both handling and query corrected.' },
+  { id:'crm-stage', module:'CRM & Marketing', sub:'Lead Manager', kind:'fix', date:'2026-04-02',
+    title:'Lead Stage Filter — "Changed To" + Team Owner Date Mismatch',
+    desc:'Date parameters were not being applied when "Changed To" combined with Team Owner. Filter logic re-synced — date range respected.' },
+  { id:'crm-cron', module:'CRM & Marketing', sub:'Webhook', kind:'fix', date:'2026-04-02',
+    title:'Failed Webhook Cron Not Picking Up Opportunity Trigger',
+    desc:'Midnight retry cron skipped failures whose webhooks used opportunity triggers. Cron now picks up failures across all triggers.' },
+  { id:'crm-oppapi', module:'CRM & Marketing', sub:'Automation', kind:'fix', date:'2026-04-02',
+    title:'Opportunity Stage Update via API Now Triggers Automation',
+    desc:'Stage changes through the Opportunity Update API were not capturing applicants in the trigger, breaking downstream automations. Fixed — opportunity-based automations now fire on API-driven stage updates.' },
+  { id:'crm-sender', module:'CRM & Marketing', sub:'Echo (Communication)', kind:'fix', date:'2026-04-02',
+    title:'Echo Sender Name Showing "NPF Automation" for Bulk Sends',
+    desc:'Bulk communications via LM/AM defaulted sender to admin, mis-attributing in Echo chat. Counsellor user ID now captured correctly.',
+    more:`<p>Previously, an issue was observed where, when a counselor sent bulk communication, the sender name displayed in Echo chat appeared as "NPF Automation" instead of the actual counselor's name. This was due to the system defaulting the sender as admin for communications sent via LM / AM, resulting in incorrect attribution.</p>
+      <p>This issue has now been fixed. The system has been updated to correctly capture and store the actual counsellor's user ID even when communications are sent via LM / AM. As a result, the correct counsellor name is now displayed in Echo chat and associated Job ID details, ensuring accurate attribution of communication.</p>` },
+  { id:'crm-maestro', module:'CRM & Marketing', sub:'Lead Profile', kind:'fix', date:'2026-04-02',
+    title:'Sub-Stage Auto-Changing to NA in Maestro LM',
+    desc:'Lead-stage updates via client API were not appearing on the timeline. Activity capture now triggers on every API stage update.' },
+  { id:'crm-offcamp', module:'CRM & Marketing', sub:'Campaign Manager', kind:'fix', date:'2026-04-02',
+    title:'Offline-Origin Leads Not Bucketing into Offline Channel',
+    desc:'Leads were falling under other campaigns despite the offline toggle being set. Root cause: timeout while updating campaign data on toggle. Toggle now saves cleanly; leads bucket correctly.' },
+  { id:'crm-da', module:'CRM & Marketing', sub:'Dynamic Activity', kind:'enh', date:'2026-04-02',
+    title:'Dynamic Activity Listing — Lead/Opportunity Traceability',
+    desc:'Listing and downloads now expose Opportunity ID, Opportunity List ID, and Lead ID — single-view traceability for activity records.',
+    more:`<h5>New Fields Added (Now in Listing & Downloads)</h5>
+      <ul>
+        <li>Opportunity ID</li>
+        <li>Opportunity List ID</li>
+        <li>Lead ID</li>
+      </ul>
+      <p>No more jumping across modules — track, verify, and analyze records seamlessly from a single view.</p>
+      <h5>Why this matters</h5>
+      <ul>
+        <li>Easy traceability across Leads and Opportunities</li>
+        <li>Easier tracking of activities with respect to leads and opportunities</li>
+        <li>Cleaner exports for reporting and audits</li>
+      </ul>` },
+  { id:'crm-utf8', module:'CRM & Marketing', sub:'Echo (Communication)', kind:'enh', date:'2026-04-02', star:true,
+    title:'UTF-8 Character Handling in Echo for Lead Names',
+    desc:'Echo now renders emojis, special symbols, and non-English text in lead names across the chat header and related sections — extending the UTF-8 support already in the Lead module.',
+    more:`<p>UTF-8 character encoding support was previously introduced in the Lead module, allowing lead details to include emojis, special symbols, and non-English characters. As Echo consumes lead data, lead names containing such characters can also appear within the Echo chat interface.</p>
+      <p>With this update, Echo now supports UTF-8 character encoding for Lead Name fields as well. Lead names containing emojis, special characters, or non-English text will display correctly across the chat interface, including the chat header and related sections.</p>
+      <p>As a result, Echo will continue to load and function normally even when lead names contain UTF-8 characters, ensuring a seamless and consistent user experience.</p>` },
+  { id:'crm-copypaste', module:'CRM & Marketing', sub:'Automation', kind:'feat', date:'2026-04-15', star:true,
+    title:'Automation Copy-Paste — Faster Flow Building',
+    desc:'Copy-Paste for Automation Nodes — duplicate nodes and entire logic paths within the same automation, reducing manual effort and errors.',
+    more:`<h5>What's new?</h5>
+      <p>Until now, creating similar steps meant rebuilding nodes manually. With this update, you can now:</p>
+      <ul>
+        <li>Copy Action Nodes, Wait Nodes, IF/Else blocks, and full Conditional Paths</li>
+        <li>Duplicate entire logic structures with all configurations intact</li>
+        <li>Instantly reuse nodes without reconfiguring from scratch</li>
+      </ul>
+      <h5>How it works</h5>
+      <ul>
+        <li>Click Copy on any supported node</li>
+        <li>Get instant confirmation: "Node copied successfully"</li>
+        <li>While adding a new step, select: Paste – {Node Name} (Node ID)</li>
+        <li>The node is recreated with the same configuration and a new unique ID</li>
+      </ul>
+      <h5>Why this matters</h5>
+      <ul>
+        <li>Faster automation setup with reduced manual work</li>
+        <li>Fewer configuration errors from repetitive tasks</li>
+        <li>Higher adoption of complex flows like IF/Else branching</li>
+        <li>Seamless reuse of logic across the same automation</li>
+      </ul>
+      <h5>Important notes</h5>
+      <ul>
+        <li>Only one node can be copied at a time</li>
+        <li>Clipboard resets on refresh, navigation, or automation switch</li>
+        <li>Copy is available only for users with Automation Create/Edit permissions</li>
+      </ul>
+      <p>Additionally, we're revamping the look and feel of the automation flow — making the experience more intuitive, visually appealing, and engaging.</p>` },
+  { id:'crm-convstatus', module:'CRM & Marketing', sub:'Automation', kind:'enh', date:'2026-04-15',
+    title:'Conversion Status in Automation — Smarter Opportunity Updates',
+    desc:'Update Conversion Status directly in automation for Opportunity records, across Lead → Opp, Opp → Opp, and Dynamic Activity → Opp flows. Runtime validates against current Opportunity Stage.',
+    more:`<h5>What's new?</h5>
+      <p>With this enhancement, you can now:</p>
+      <ul>
+        <li>Update Conversion Status in Opportunity records via automation</li>
+        <li>Use this across Lead → Opportunity, Opportunity → Opportunity, and Dynamic Activity → Opportunity field update flows</li>
+        <li>Selects only pre-configured Conversion Status values</li>
+      </ul>
+      <h5>How it works</h5>
+      <ul>
+        <li>Select Conversion Status as a field in the Field Update node</li>
+        <li>Choose from available configured values (static only)</li>
+        <li>System validates the update based on current Opportunity Stage at runtime</li>
+        <li>If valid → update succeeds; If invalid → update fails and is logged</li>
+      </ul>
+      <h5>Why this matters</h5>
+      <ul>
+        <li>Ensures data consistency with Opportunity Stage mappings</li>
+        <li>Prevents invalid status updates</li>
+        <li>Reduces manual intervention and errors</li>
+        <li>Improves reliability of automation-driven updates</li>
+      </ul>` },
+  { id:'crm-timeline', module:'CRM & Marketing', sub:'Lead/Application Timeline', kind:'enh', date:'2026-04-15',
+    title:'Granular Timeline Attribution for Automated Updates',
+    desc:'Replaces the generic "NPF Automation has updated…" with: System API ([API Name]), System Workflow ([Workflow ID]), and System Automation ([Automation ID, Job ID]).',
+    more:`<h5>What's Changing?</h5>
+      <p>Previously, any updates made via API integrations or automation workflows were reflected in the timeline with a generic message: "NPF Automation has updated this field/status." This often created confusion, as users couldn't identify the actual source of the change.</p>
+      <h5>What's Improved?</h5>
+      <p>Granular attribution in timeline activities now lets users clearly identify the source of every update.</p>
+      <ul>
+        <li><strong>API Updates:</strong> Timeline displays "system API updated Lead Profile field – View Activity via [API Name]". A dedicated system user "API" represents such updates.</li>
+        <li><strong>Workflow Automation Updates:</strong> Timeline displays "system workflow updated Application Profile field – View Activity via [Workflow ID]"</li>
+        <li><strong>System Automation Updates:</strong> Timeline displays "System automation updated Application Profile field – View Activity via (Automation ID: XXXX, Job ID: XXXXX)"</li>
+      </ul>` },
+  { id:'crm-oppwh', module:'CRM & Marketing', sub:'Webhook', kind:'feat', date:'2026-04-15',
+    title:'New Opportunity Updated Webhook Trigger',
+    desc:'Real-time fire on updates to existing opportunities (excluding stage changes and new creations). Covers Opportunity Profile, listing pages, bulk uploads, APIs, and automation workflows.',
+    more:`<p>A new Opportunity Updated webhook trigger has been introduced to capture updates made to existing opportunities. The trigger will fire in real time whenever opportunity data is updated across system and dynamic fields, excluding opportunity stage changes and new opportunity creation.</p>
+      <p>The trigger will support updates from multiple sources such as Opportunity Profile, listing pages, bulk uploads, APIs, and automation workflows. It will also include standard reliability mechanisms such as manual retries and retry handling for failed webhook responses, ensuring consistent and reliable data flow.</p>
+      <h5>Impact Areas</h5>
+      <ul>
+        <li>Webhook Configuration</li>
+        <li>API Logs</li>
+      </ul>` },
+  { id:'crm-camplim', module:'CRM & Marketing', sub:'Campaign Manager', kind:'enh', date:'2026-04-15',
+    title:'Implementation of Campaign Creation Limits',
+    desc:'A limit on the number of campaigns that can be created within a specific timeframe. Discourages "test" campaigns that lead to data clutter.',
+    more:`<p>To maintain platform hygiene and ensure high-quality data tracking, we have introduced a limit on the number of campaigns that can be created within a specific timeframe. This update is designed to prevent the creation of redundant or "test" campaigns that often lead to data clutter. By encouraging a more intentional approach to campaign setup, users can now maintain a cleaner and more organized Campaign Manager, making it easier to track genuine marketing performance.</p>` },
+  { id:'crm-rdate', module:'CRM & Marketing', sub:'Reports & Dashboard', kind:'fix', date:'2026-04-15',
+    title:'Date Filter Applied Without Range in Report Builder',
+    desc:'Report Builder applied the date filter even when no range was selected, excluding records missing the date field. Filter now applies only when a valid range is selected.' },
+  { id:'crm-drill', module:'CRM & Marketing', sub:'Reports & Dashboard', kind:'fix', date:'2026-04-15',
+    title:'Enrollment Drill-Down Mismatch with Lead Owner Filter',
+    desc:'Drill-down iFrame ignored Lead Owner filter and pulled all enrolments — counts didn\'t match aggregates. Drill-down query now respects the filter.' },
+  { id:'crm-wa', module:'CRM & Marketing', sub:'Communication (WhatsApp)', kind:'fix', date:'2026-04-15',
+    title:'WhatsApp Business Template Dropdown Missing on Old Lead Profile',
+    desc:'Initiating communication from old lead profile did not show the WhatsApp template list. Templates now load regardless of profile version.' },
+  { id:'crm-quick', module:'CRM & Marketing', sub:'Lead Manager', kind:'fix', date:'2026-04-15',
+    title:'Offline Tags Not Reflecting in "Add Quick Lead"',
+    desc:'Switching offline tags from independent to dependent in campaign settings had no Save button. Save button added; updated tags flow into Add Quick Lead.' },
+  { id:'crm-search', module:'CRM & Marketing', sub:'Lead Fields', kind:'fix', date:'2026-04-15',
+    title:'Lead Field Search with Special Characters in Full Name',
+    desc:'Fields like "Task Created (KW)" were missing from search results when searched with the full name. Search logic now handles brackets, dots, and other special characters.' },
+  { id:'crm-ioi', module:'CRM & Marketing', sub:'Lead Fields', kind:'fix', date:'2026-04-15',
+    title:'IOI Application Status Showing Blank',
+    desc:'API multi-field updates with one invalid value were overwriting other fields to blank. Logic corrected to retain valid field values.' },
+  { id:'crm-leadapi', module:'CRM & Marketing', sub:'Lead Manager + Developer Portal API', kind:'enh', date:'2026-04-15',
+    title:'Enhanced Field Coverage in GET Lead List API',
+    desc:'API now exposes Lead Status, Conversion Status, First Lead Owner, Assignment Dates, Follow-up Date, Lead Score, and more — matching downloads and customizable views.',
+    more:`<h5>Use case</h5>
+      <p>Users integrating with the GET Lead List API were unable to fetch several important system-driven fields, such as assignment details, Conversion status, follow-up data, and lead scoring. These fields, although visible in downloads and customizable columns, were not available via GET Lead List API, leading to inconsistencies between UI, exports, and integrations.</p>
+      <h5>Solution</h5>
+      <p>The GET Lead List API has been enhanced to support additional system fields, including assignment history, conversion status attributes, engagement data, and scoring metrics. Fields such as Lead Status, Conversion Status, First Lead Owner, Assignment Dates, Follow-up Date, Lead Score, and more are now accessible via API.</p>
+      <h5>Benefit</h5>
+      <ul>
+        <li>Enables richer integrations with complete lead context</li>
+        <li>Reduces dependency on manual exports or workarounds</li>
+        <li>Improves data accuracy and trust across systems</li>
+      </ul>` },
+  { id:'crm-event', module:'CRM & Marketing', sub:'Lead/Application/Opportunity', kind:'enh', date:'2026-04-15',
+    title:'Exclusive Event Status Filters — Only Completed / Overdue / Upcoming',
+    desc:'A lead with both Completed and Overdue events used to appear in both filters. Exclusive logic now shows a lead only if it matches the status across all its events.',
+    more:`<h5>Use case</h5>
+      <p>Previously, if a lead had both a Completed Event and an Overdue Event, that lead would appear in both filter lists. This overlap made it difficult for users to identify which leads were truly up-to-date and which still had pending backlogs.</p>
+      <h5>Solution</h5>
+      <p>We have introduced a new "Exclusive" filtering logic. By selecting "Only Overdue" or "Only Upcoming," the system now scans all events associated with a lead. A lead will only appear in the list if it matches that status exclusively, removing any confusion caused by overlapping event statuses.</p>
+      <h5>Benefit</h5>
+      <p>This provides a clear, focused workspace. Counselors can now isolate their exact backlog or their clean future pipeline without seeing the same leads in multiple categories, leading to better prioritization and accurate productivity tracking.</p>` },
+  { id:'crm-glads', module:'CRM & Marketing', sub:'Google Lead Ads', kind:'feat', date:'2026-04-27',
+    title:'Google Lead Ads — Complete Control Over Field Mapping & Attribution',
+    desc:'Google Lead Ads integration moves from rigid to fully configurable. Map any Google Lead Form field (predefined or custom column_id) to any CRM lead field, with global mapping and built-in attribution defaults.',
+    more:`<p>Earlier, the system only captured Name, Email, and Phone via a hardcoded system. With this release, you can now control how any Google Lead Form field is ingested into the CRM using the new Field Mapping tab.</p>
+      <h5>What's new</h5>
+      <ul>
+        <li>You can map Google fields (via column_id) to any CRM lead field</li>
+        <li>Predefined Google fields (FULL_NAME, EMAIL, PHONE_NUMBER, CITY, COUNTRY, etc.) are already available in the dropdown list</li>
+        <li>For custom questions, you can directly enter the column_id manually</li>
+      </ul>
+      <h5>How custom field mapping works</h5>
+      <p>When creating a Google Lead Form in Google Ads:</p>
+      <ul>
+        <li>Test the webhook payload</li>
+        <li>Use the "Show Test Data" option</li>
+        <li>Copy the exact column_id of the custom question</li>
+        <li>Paste it into Meritto's Field Mapping section</li>
+      </ul>
+      <p>The system matches this column_id with incoming webhook payloads and captures its value into the mapped CRM field — no additional configuration or backend dependency required.</p>
+      <h5>Global Mapping (Important Behavior)</h5>
+      <p>Field mapping is not form-specific — it is configured at a global account level.</p>
+      <ul>
+        <li>Define all possible mappings once</li>
+        <li>During lead ingestion, the system checks incoming payload fields, captures only those where a mapping match exists, and silently ignores the rest</li>
+        <li>No need to reconfigure mappings for every form</li>
+      </ul>
+      <h5>Attribution Handling</h5>
+      <ul>
+        <li>Default values: Source = Google · Medium = Adwords · Campaign = NA</li>
+        <li>If UTM mappings are configured → mapped values override defaults</li>
+        <li>If not → defaults are applied automatically</li>
+      </ul>
+      <h5>Additional Enhancements</h5>
+      <ul>
+        <li>GCLID is auto-captured in the default gclid field (no mapping needed)</li>
+        <li>Lead creation is fail-safe, even with partial or missing fields</li>
+        <li>Duplicate CRM field mappings are restricted to maintain data integrity</li>
+      </ul>` },
+  { id:'crm-flads', module:'CRM & Marketing', sub:'Facebook Lead Ads', kind:'feat', date:'2026-04-27',
+    title:'Facebook Lead Ads — Granular Attribution Mapping + Auto Parameter Enrichment',
+    desc:'Facebook Lead Ads attribution is now precise and configurable. A new two-layer attribution system: Campaign Values as default attribution, and a new Facebook Parameter Mapping section to capture ad-level details directly into CRM lead fields.',
+    more:`<p>Previously, attribution gaps occurred due to missing UTM values and limited visibility into campaign-level data. This update introduces a two-layer attribution system inside the new "Campaign Mapping" section in the Facebook Form fields mapping.</p>
+      <h5>1. Campaign Values (Default Attribution in Meritto)</h5>
+      <p>These are Meritto lead fields used to identify lead source — they act as fallbacks when no mapping is applied:</p>
+      <ul>
+        <li>Lead Source (default: Facebook)</li>
+        <li>Lead Medium (default: Lead Ad)</li>
+        <li>Lead Campaign (default: NA)</li>
+      </ul>
+      <h5>2. Facebook Parameter Mapping (New)</h5>
+      <ul>
+        <li>Map Facebook parameters (Ad Name, Campaign Name, Ad Set Name, Form Name, Platform, etc.) to CRM lead fields</li>
+        <li>Each Facebook parameter can be mapped to a field from the CRM dropdown</li>
+        <li>Fields like Medium and Campaign are also selectable here as CRM fields</li>
+        <li>If UTM campaign and medium fields are configured in both Campaign Values and the mapping section, the mapped value overrides the default</li>
+        <li>By default, all parameters are set to "Do Not Map" — full control with you</li>
+      </ul>
+      <p>Captured Facebook values are written to the mapped lead fields at the time of lead creation from Facebook lead ads.</p>` },
+  { id:'crm-amp', module:'CRM & Marketing', sub:'Campaign Manager', kind:'fix', date:'2026-04-27',
+    title:'Resolved Publisher Mapping Discrepancy for the "&" Character',
+    desc:'When a source value contained "&", the system failed to map it to the correct publisher — leads landed under "Not Mapped" even when Campaign Grouping was set up. Sources with "&" are now correctly recognised and attributed.',
+    more:`<h5>What was happening</h5>
+      <p>When a source value contained the "&" character, the system failed to map it to the correct publisher. This caused leads to appear under the "Not Mapped" category in the Lead Manager, even though the Campaign Grouping was properly configured in the settings.</p>
+      <h5>What is fixed</h5>
+      <p>We have updated the system to accurately process and match the "&" character between the database and the Lead Manager. Sources containing this character are now correctly recognized and attributed to their designated publishers without any data inconsistency.</p>` },
+  { id:'crm-custerr', module:'CRM & Marketing', sub:'Widget', kind:'fix', date:'2026-04-27',
+    title:'Custom Error Message Not Reflecting on Lead Field',
+    desc:'Custom error messages weren\'t reflecting for widget-based fields with "agree" conditions. Logic updated so the messages render correctly across widget configurations.',
+    more:`<h5>Task Description</h5>
+      <p>An issue was identified where updated custom error messages for lead fields were not reflecting on the form. This occurred specifically for widget-based fields with "agree" conditions, where the custom message handling was not implemented.</p>
+      <h5>Resolution</h5>
+      <p>The logic has been updated to ensure custom error messages are correctly applied and displayed across widget configurations for agree-condition scenarios.</p>` },
+
+  // 27 Apr Newsletter — additional shipped items
+  { id:'crm-quickfilter', module:'CRM & Marketing', sub:'Opportunity Manager', kind:'feat', date:'2026-04-27',
+    title:'Quick Filter in Opportunity',
+    desc:'A configurable Quick Filter panel in the Opportunity module — fast, accessible filtering for routine daily tasks (owner, stage, date) without setting up Advanced Filters every time.',
+    more:`<p>Counsellors working on the Opportunity module currently depend entirely on Advanced Filters for narrowing down their prospects. While advanced filters offer depth and flexibility, they require multiple steps and configuration every single time — even for recurring, day-to-day filtering needs such as filtering by opportunity owner, stage, or date. This repetitive process creates delays, reduces efficiency, and adds unnecessary friction to a counsellor's daily workflow.</p>
+      <h5>Solution</h5>
+      <p>Introduce a Quick Filter panel in the Opportunity module that provides a fast, accessible, and configurable filtering experience.</p>
+      <h5>Benefits</h5>
+      <ul>
+        <li>Saves time — counsellors no longer need to set up multi-step filters for routine daily tasks</li>
+        <li>Increases efficiency — commonly used filters are always one click away</li>
+        <li>Improves clarity — color-coded active filters give instant visibility into what is currently applied</li>
+        <li>Boosts productivity — faster filtering means more time spent engaging with prospects rather than configuring views</li>
+      </ul>` },
+  { id:'crm-oppreassign', module:'CRM & Marketing', sub:'Opportunity Manager', kind:'feat', date:'2026-04-27',
+    title:'Opportunity Reassignment',
+    desc:'Synchronized lead + opportunity reassignment. A toggle (default ON) at lead reassignment time decides whether the associated opportunity follows the new owner — keeps lead and opportunity ownership aligned automatically.',
+    more:`<p>Currently, when a lead is reassigned to a new counsellor, the corresponding opportunity does not automatically follow — meaning a lead and its associated opportunity can end up with two different counsellors unintentionally. As a result, tracking student behaviour becomes fragmented, follow-ups get missed or duplicated, and the overall quality of nurturing suffers.</p>
+      <h5>Solution</h5>
+      <p>A synchronized reassignment experience that allows users to reassign leads and opportunities together or independently:</p>
+      <ul>
+        <li>At the time of lead reassignment (single or bulk), a pop-up appears with an Opportunity toggle, enabled by default</li>
+        <li>Sub-header reads: "Disable toggle if only the lead has to be assigned" — giving users clear control</li>
+        <li>If the toggle is enabled and the selected user has access to the associated opportunity list, opportunity ownership is updated alongside the lead</li>
+        <li>If the toggle is disabled, only the lead ownership changes; the opportunity remains with its existing owner</li>
+      </ul>
+      <h5>Benefit</h5>
+      <ul>
+        <li>Reduces manual effort — ownership across leads and opportunities stays aligned automatically</li>
+        <li>Prevents nurturing gaps — the right counsellor handles both the lead and opportunity, ensuring consistent student engagement</li>
+      </ul>` },
+  { id:'crm-oppscore', module:'CRM & Marketing', sub:'Automation', kind:'feat', date:'2026-04-27',
+    title:'Opportunity Score Action Node in Automation',
+    desc:'A new Automation Action Node to add or subtract opportunity score values dynamically. Scoring becomes proactive and configurable rather than purely system-driven.',
+    more:`<h5>Use Cases</h5>
+      <p>Opportunity prioritization often depends on static or activity-driven scoring, which may not fully reflect business-specific logic. The Opportunity Score Action Node enables organizations to dynamically adjust scores based on automation conditions.</p>
+      <p>Typical use cases include increasing scores when high-intent actions occur (such as key engagements) and decreasing scores when inactivity is detected. Organizations can also use this feature to standardize scoring across different stages of the opportunity lifecycle and align prioritization with business goals.</p>
+      <h5>Core Functionality</h5>
+      <p>The opportunity score action node allows users to either add or subtract a defined score value. Users must configure a numeric value within the allowed range, ensuring consistency and preventing extreme scoring.</p>
+      <p>During execution, the system retrieves the current opportunity score and applies the defined logic. If no score exists, it is treated as zero. The updated score is then reflected on the opportunity profile.</p>
+      <p>This functionality is available within opportunity-based automations and supports triggers such as opportunity creation, field updates, and activity-based events.</p>
+      <h5>Conclusion</h5>
+      <p>The Opportunity Score Action Node transforms scoring into a dynamic and automation-driven capability — helping organizations prioritize effectively, improve decision-making, and drive better outcomes across the opportunity lifecycle.</p>` },
+  { id:'crm-todonode', module:'CRM & Marketing', sub:'Automation', kind:'feat', date:'2026-04-27',
+    title:'To-Do Action Node in Automation',
+    desc:'Automatically create and assign To-Do tasks based on automation conditions — turn every important event into a clear, actionable item with subject, owner, due date, priority, status, and description.',
+    more:`<h5>Use Cases</h5>
+      <p>Organizations often rely on manual follow-ups to ensure critical actions are completed on time. This leads to gaps in execution, missed opportunities, and inconsistent accountability. The To-Do Action Node addresses this by enabling automated task creation within automation.</p>
+      <p>Common scenarios: triggering verification To-Do upon application submission, creating reminders when no activity is detected for a defined period, and assigning escalation To-Do for high-priority records.</p>
+      <h5>Core Functionality</h5>
+      <ul>
+        <li>Define task parameters: subject, owner, due date, priority, status, and description</li>
+        <li>To-Do can be assigned to specific users, or to the Lead/Application/Opportunity owner</li>
+        <li>Each To-Do is created in the context of a relevant entity (lead, application, or opportunity), giving the assignee full visibility into the associated data</li>
+        <li>Task visibility and access are governed by user permissions — only authorized users can view or manage assigned tasks</li>
+      </ul>
+      <h5>Conclusion</h5>
+      <p>The To-Do Action Node enables organizations to move from passive automation to action-oriented automations. It ensures accountability, improves execution efficiency, and supports better operational outcomes.</p>` },
+  { id:'crm-srmweb', module:'CRM & Marketing', sub:'Webhook', kind:'feat', date:'2026-04-27', custom:true,
+    title:'Master Data Status and Visibility in Webhook Kit (SRM)',
+    desc:'Webhook kit downloads now include status (active/inactive) and visibility (show/hide) columns against every master data value — solves the JUNO ERP integration use-case for SRM.',
+    more:`<p>SRM has a vendor known as JUNO who handles their ERP processes. The client sends their CRM data to JUNO via webhook. Some of those fields have master data enabled. When SRM downloads the webhook kit to gather all the master data values, they didn't have clarity about which values were inactive or hidden.</p>
+      <p>We have included the <strong>status</strong> and <strong>visibility</strong> column in the webhook kit, which now shows the active/inactive status and Show/Hide visibility against every master data value.</p>` },
+  { id:'ap-vgupay', module:'Application & Post-Application', sub:'Application Manager + Payment + SAP', kind:'feat', date:'2026-04-27', custom:true,
+    title:'Application Payment Link with User Attribution (VGU Online)',
+    desc:'A per-application Payment Link button. The user who generates the link has their User ID embedded in the link\'s hash — when a student pays via that link, the partner/user is correctly attributed in the User Name column.',
+    more:`<h5>Use Case</h5>
+      <p>VGU online works with multiple channel partners who nurture and convert students on their behalf and get attributed for that. The client wants that when a student makes a payment, the application clearly shows which partner converted that student so proper attribution can be given.</p>
+      <h5>Solution</h5>
+      <p>Against every application, an application payment link button will appear. The backend user clicks on it and shares the link with the student. The user who clicks on this button and generates the link will have their User ID embedded in the link's hash. So if a student uses this link to pay, the User Name column (hardcoded for VGU Online) will display that specific user's name.</p>` },
+  { id:'crm-emailtemplate', module:'CRM & Marketing', sub:'Communication', kind:'fix', date:'2026-04-27',
+    title:'System Email Template Showing "Meritto" Instead of Configured Entity Name',
+    desc:'System-generated emails were displaying "Meritto" in the body instead of the configured entity name due to a mapping issue. Emails now reflect accurate entity branding.',
+    more:`<h5>What was happening</h5>
+      <p>When system-generated emails were sent, the email body displayed "Meritto" instead of the configured entity name. This occurred due to a mapping issue, particularly when the entity name was set, leading to incorrect brand representation at the recipient's end.</p>
+      <h5>What is fixed</h5>
+      <p>The system has been updated to correctly process and map entity names. Emails will now reflect the accurate entity branding instead of the default "Meritto" name.</p>` },
+  { id:'crm-echologout', module:'CRM & Marketing', sub:'Echo (Communication)', kind:'fix', date:'2026-04-27',
+    title:'Echo — Auto Logout Issue with Multiple College Access',
+    desc:'Users with multiple college access were getting auto-logged-out when switching colleges within the same Echo window and opening a lead profile. Session handling on college switch fixed.',
+    more:`<h5>Task Description</h5>
+      <p>An issue was identified in Echo where users with multiple college access were getting auto logged out. This occurred when a user switched colleges within the same Echo window and opened a lead profile.</p>
+      <h5>Resolution</h5>
+      <p>The session handling logic during college switch in Echo has been fixed to ensure seamless navigation without logout.</p>` },
+  { id:'crm-walkinletter', module:'CRM & Marketing', sub:'Document Template', kind:'fix', date:'2026-04-27',
+    title:'Dual Values Displayed in Walk-in Letter',
+    desc:'Custom dropdown fields were rendering values in an incorrect format on the Walk-in Letter, causing duplication. Formatting logic corrected — only the intended value now displays.',
+    more:`<h5>Task Description</h5>
+      <p>An issue was identified where duplicate values were being displayed in the Walk-in Letter for certain fields. This was primarily observed for custom dropdown fields, where values were rendered in an incorrect format, leading to repetition in the output.</p>
+      <h5>Resolution</h5>
+      <p>The formatting logic for custom dropdown fields has been corrected to ensure that only the intended value is displayed, eliminating duplication in the Walk-in Letter.</p>` },
+  { id:'crm-roundrobin', module:'CRM & Marketing', sub:'Lead Manager', kind:'fix', date:'2026-04-27', custom:true,
+    title:'Lead Remarks in Round Robin Allocation (Sindhi College)',
+    desc:'Reassignment remarks added via the Lead Manager listing page were not visible in the timeline activity. Now captured and displayed in the timeline at the time of reassignment.',
+    more:`<p>Earlier, when reassignment remarks were added via the Lead Manager listing page, they were not visible in the timeline activity.</p>
+      <h5>What's Fixed</h5>
+      <p>With the latest release, reassignment remarks will now be captured and displayed in the timeline activity at the time of reassignment.</p>` },
+  { id:'crm-webhooksearch', module:'CRM & Marketing', sub:'Webhook', kind:'enh', date:'2026-04-27',
+    title:'Search by Lead ID in Webhook Logs',
+    desc:'Webhook log search now supports Lead ID, in addition to user ID, email, and phone — much easier to find logs given that phone/email are masked on the lead listing.',
+    more:`<p>As of now, the users can search for a log using user id, email, or phone number — but in the lead listing page, phone number and email are masked and user ID doesn't come as a column, so it was challenging to search for multiple leads.</p>
+      <p>We have introduced a new search parameter in the webhook logs wherein the users can now search the logs via lead id.</p>` },
+
+  // Mio AI
+  { id:'mio-queue', module:'Mio AI', sub:'Call Processing', kind:'fix', date:'2026-04-15',
+    title:'Call Queuing and Chunk Handling Improvement',
+    desc:'A failure inside a chunk used to halt the entire queue. Calls now stay Pending until pingback; server errors mark Failed without interrupting the flow; every user in every chunk is attempted.',
+    more:`<h5>What was happening</h5>
+      <p>We identified a critical issue in the call processing flow where failures within a chunk (batch of users) were disrupting the entire queue. Earlier, if a single call failed due to timeout or server error, the system would stop processing completely, leaving the remaining users in that chunk and all subsequent chunks unattempted.</p>
+      <p>A partial fix was deployed earlier where, upon failure, the system skipped the remaining users in that chunk and moved to the next one. However, this still resulted in some users within skipped chunks never being attempted.</p>
+      <h5>What is fixed</h5>
+      <p>The call processing logic has now been fully enhanced to ensure continuous and complete execution:</p>
+      <ul>
+        <li>All calls remain in a "Pending" state until a valid response (pingback) is received</li>
+        <li>Server-related errors are now marked as "Failed" without interrupting the flow</li>
+        <li>The system skips only the failed record and immediately proceeds to the next user</li>
+        <li>Every user in every chunk is now attempted, ensuring no data loss due to partial failures</li>
+      </ul>
+      <p>This ensures maximum reach and eliminates dependency on individual call success for overall campaign execution.</p>` },
+  { id:'mio-status', module:'Mio AI', sub:'Call Status Sync', kind:'fix', date:'2026-04-15',
+    title:'Call Status Mismatch & METS Reversal Fix',
+    desc:'Bolna-Failed calls were stuck Pending in CRM, blocking METS deduction reversal. Status sync corrected — failures land as Failed; METS reversal triggers.',
+    more:`<h5>What was happening</h5>
+      <p>We identified an issue where calls marked as "Failed" from Bolna were not being correctly processed in the CRM. As a result, these calls continued to appear in a "Pending" state instead of being updated to "Failed."</p>
+      <p>Due to this mismatch, METS deducted for such calls were not being reversed, leading to concerns from clients regarding incorrect billing and lack of refunds.</p>
+      <h5>What is fixed</h5>
+      <p>The call status handling logic has now been corrected to ensure proper synchronization between Bolna and the CRM:</p>
+      <ul>
+        <li>Failed call statuses are now accurately processed and updated in the CRM</li>
+        <li>Calls previously stuck in "Pending" are correctly marked as "Failed"</li>
+        <li>METS reversal is now triggered appropriately for failed calls</li>
+      </ul>
+      <p>This ensures accurate call status visibility and correct billing reconciliation for clients.</p>` },
+  { id:'mio-time', module:'Mio AI', sub:'Mio Reports', kind:'fix', date:'2026-04-15',
+    title:'Call Start Time Accuracy Fix in Mio Reports',
+    desc:'Call Start Time used Bolna\'s queue timestamp. Now uses "initiated_at" for actual ring time; new Call Initiated Time column captures queue time separately.',
+    more:`<h5>What was happening</h5>
+      <p>We identified a discrepancy in the Call Start Time field within the Mio Detailed Report. The system was using the "created_at" field from the Bolna data feed, which represents when the call was added to the queue.</p>
+      <p>This caused confusion as queued timestamps could fall outside permitted calling hours (e.g., 1 AM or 2 AM), leading clients to believe that calls were being initiated during restricted time windows, which was not the case.</p>
+      <h5>What is fixed</h5>
+      <ul>
+        <li>The "initiated_at" field is now used to reflect the actual call start time</li>
+        <li>A new column Call Initiated Time has been introduced to represent when the call entered the queue</li>
+        <li>The existing Call Start Time now accurately shows when the call actually started ringing</li>
+      </ul>
+      <p>This ensures clear differentiation between queue time and actual call time, eliminating client confusion and improving reporting accuracy.</p>` },
+  { id:'mio-extract', module:'Mio AI', sub:'Post-Call Processing', kind:'enh', date:'2026-04-15',
+    title:'New Extraction Format Integration for Post-Call Processing',
+    desc:'Bolna deprecated the old post-call processing model and shipped a new framework with UI-based extraction prompts and selectable model. Meritto integrated the new structure.',
+    more:`<h5>What was happening</h5>
+      <p>Bolna deprecated its earlier post-call processing feature due to limitations in the underlying model, which was not generating reliable or meaningful responses.</p>
+      <p>They introduced a new and improved extraction framework that allows setting up extraction prompts directly via the UI (without requiring JSON configuration) and provides flexibility to select the model used for post-call data extraction.</p>
+      <p>However, along with this upgrade, Bolna also changed the format in which post-call data is shared. This led to compatibility issues on our end, as the existing system was not aligned with the new data structure.</p>
+      <h5>What is fixed</h5>
+      <ul>
+        <li>Integrated the updated data structure shared by Bolna</li>
+        <li>Enabled seamless handling of UI-based extraction prompts</li>
+        <li>Ensured compatibility with model selection for post-call data extraction</li>
+      </ul>
+      <p>This upgrade allows us to leverage improved extraction accuracy while maintaining system stability and compatibility with Bolna's latest framework.</p>` },
+
+  // App
+  { id:'app-default', module:'App', sub:'App Telephony', kind:'ux', date:'2026-04-02',
+    title:'Default Calling Method Visible in Manage Users',
+    desc:'For users with App Telephony enabled, Manage Users now exposes Default Calling Method (App Telephony / Cloud Calling) with a placeholder when unset.',
+    more:`<p>There was a need to clearly define and view the default calling method for users with calling access, to ensure consistent calling behaviour and avoid confusion during call initiation. The Default Calling Method option will be made visible in the Manage Users section for users who have App Telephony enabled. Users can select their preferred default calling method such as App Telephony or Cloud Calling. If no option is selected, a "Select an Option" placeholder will be displayed.</p>
+      <h5>Benefit</h5>
+      <ul>
+        <li>Ensures clarity in selecting the preferred calling method</li>
+        <li>Reduces confusion during call initiation</li>
+        <li>Improves overall calling experience and configuration control</li>
+      </ul>` },
+  { id:'app-owner', module:'App', sub:'App Telephony', kind:'enh', date:'2026-04-02',
+    title:'Restrict Lead Owner Visibility in Mobile Call and Manual Sync Pop Ups Based on Permission',
+    desc:'Lead Owner name in mobile Call Pop Up and Manual Sync Pop Up is now governed by the "View Assigned User" permission.',
+    more:`<p>There was a need to control the visibility of Lead Owner information in mobile call and manual sync pop ups based on user permissions, to ensure data access is aligned with configured permission levels. The Lead Owner name will now be displayed in Call Pop Up and Manual Sync Pop Up in the mobile application only if the user has the "View Assigned User" permission enabled. For users where this permission is disabled, the Lead Owner name will not be shown.</p>
+      <h5>Benefit</h5>
+      <ul>
+        <li>Ensures permission based data visibility</li>
+        <li>Enhances data privacy and access control</li>
+        <li>Maintains consistency with user permission configurations across the platform</li>
+      </ul>` },
+  { id:'app-zing1', module:'App', sub:'Zing (push)', kind:'fix', date:'2026-04-02',
+    title:'Zing Notification Click Not Redirecting',
+    desc:'Notification pop-ups triggered via Zing weren\'t redirecting users to the intended screen on click. Redirect handling fixed.' },
+  { id:'app-zing2', module:'App', sub:'Zing (push)', kind:'fix', date:'2026-04-02',
+    title:'Payment & Push Notifications Auto-Stopping',
+    desc:'Despite Zing being enabled, payment-initiation and push notifications were halting on app and browser. Restored.' },
+
+  // Onboarding & Deboarding
+  { id:'ob-eng', module:'Onboarding & Deboarding', sub:'Application Manager (config)', kind:'feat', date:'2026-04-15',
+    title:'Engagement Remarks Configuration',
+    desc:'New setting under Settings → Application Settings → Engagement Remarks (OFF by default). When ON, remarks visible to all; when OFF, only the admin and the user who added the remark can see them.',
+    more:`<h5>Current Issues</h5>
+      <ul>
+        <li>Engagement Remarks are not governed by any permission controls</li>
+        <li>Only the account admin currently has visibility of all engagement remarks</li>
+        <li>The Engagement Remarks column appears blank and does not override remarks as seen on the Lead Manager (LM)</li>
+      </ul>
+      <h5>Use Case</h5>
+      <p>There is a need to provide team leads with a centralized view to monitor remarks entered by their respective counsellors, without requiring navigation into individual applicant profiles. It is understood that these remarks may still get overridden if, for example, a counsellor updates them later for the same applicant.</p>
+      <h5>In this Release</h5>
+      <ul>
+        <li>A configuration is introduced for internal users under: Settings (Gear Icon) > Application Settings > Engagement Remarks</li>
+        <li>The configuration is OFF by default</li>
+        <li>A visibility setting: When enabled, Engagement Remarks are visible to all users; when disabled, Engagement Remarks are only visible to the admin and the user who added the remark</li>
+      </ul>` },
+  { id:'ob-perm', module:'Onboarding & Deboarding', sub:'User Permissions', kind:'fix', date:'2026-04-02',
+    title:'In-App Permission Migration → Elasticsearch Sync',
+    desc:'When In-App permissions migrated from college-level to user-specific, ES query logic kept referencing the old config. ES query updated to use the new user-specific config.',
+    more:`<h5>What was happening</h5>
+      <p>During the In-App User Limit release, the In-App permission configuration was migrated from a college-level setting to a user-specific setting. However, the Elasticsearch query logic was still referencing the old college-level configuration. Since this legacy configuration was no longer active post-migration, the query failed to identify the expected data, resulting in data not being synchronized to the Elasticsearch index.</p>
+      <h5>What is fixed</h5>
+      <p>The Elasticsearch query logic has been updated to align with the new user-specific permission configuration. This ensures that the correct data is now identified and successfully synchronized to the Elasticsearch index.</p>` },
+  { id:'ob-purge', module:'Onboarding & Deboarding', sub:'User Cleanup', kind:'enh', date:'2026-04-02',
+    title:'Purge Saved Views of Deleted Users',
+    desc:'Inactive users and their saved views removed — clears state that previously caused issues when disabling stages.' },
+
+  // Security & Compliance
+  { id:'sec-block', module:'Security & Compliance', sub:'Account Safety', kind:'feat', date:'2026-04-15',
+    title:'Block and Unblock User',
+    desc:'Authorised backend users can instantly block suspicious or malicious accounts — platform access cut off until reviewed. Unblocking is exclusively InfoSec-controlled.',
+    more:`<p>We've introduced a new account management capability to help keep our platform safe and secure. Authorized backend users can now block suspicious or malicious accounts instantly, cutting off platform access the moment a threat is detected and preventing any further activity until the matter is resolved.</p>
+      <ul>
+        <li>Only users with the appropriate backend permissions are authorized to trigger a block</li>
+        <li>When blocking is enabled, the user's account status is updated immediately, and their access to the platform is restricted across the board</li>
+        <li>To maintain a secure and controlled review process, unblocking is exclusively handled by the InfoSec team — ensuring no access is restored without proper scrutiny</li>
+      </ul>` },
+  { id:'sec-sap', module:'Security & Compliance', sub:'Student Admission Portal', kind:'feat', date:'2026-04-15', custom:true,
+    title:'Email & Mobile no. masking on Student Admission Portal | Graphic Era',
+    desc:'When Enable Masking permission is ON, email and mobile are masked across View as Applicant, View as Lead, and Payment Link access modes.',
+    more:`<p>With this release, when the Enable Masking permission is turned on, users will now see email addresses and mobile numbers in a masked format while accessing the Student Admission Portal — ensuring sensitive applicant data is never exposed unnecessarily.</p>
+      <p>This masking behaviour will be enforced across the following access modes:</p>
+      <ul>
+        <li>View as Applicant</li>
+        <li>View as Lead</li>
+        <li>Payment Link (currently applicable for Graphic Era)</li>
+      </ul>` },
+  { id:'sec-sf', module:'Security & Compliance', sub:'Smart Forms', kind:'feat', date:'2026-04-15',
+    title:'Masking Now Supported in Smart Forms',
+    desc:'Internal users: all email/mobile (system + dynamic) masked by default. External users: masking driven by field-level PII marking from the source module.',
+    more:`<h5>Use case</h5>
+      <p>Organizations using the Smart form handling sensitive user data (like email, mobile number, and other PII fields) needed stronger control over data visibility within Smart Forms, especially when accessed by internal teams and external users. There was a requirement to ensure sensitive information is always protected.</p>
+      <h5>Solution</h5>
+      <p>PII masking is now supported in Smart Forms.</p>
+      <ul>
+        <li><strong>For Internal Users:</strong> All Email and Mobile fields (system + dynamic) are masked by default, irrespective of field-level masking settings. Any additional fields with masking enabled will continue to remain masked.</li>
+        <li><strong>For External Users:</strong> Masking is applied based on Field level PII marking from that particular module, ensuring controlled exposure of sensitive data.</li>
+      </ul>
+      <p>This enhancement ensures comprehensive masking support for all PII fields.</p>
+      <h5>Benefit</h5>
+      <ul>
+        <li>Strengthens data privacy and compliance across workflows</li>
+        <li>Prevents accidental exposure of sensitive user information</li>
+        <li>Ensures consistent masking behavior across internal and external usage</li>
+      </ul>
+      <p><em>Note: Smart Forms are currently live on a limited set of accounts.</em></p>` }
+];
+
+// ========== JOURNEYS ==========
+const JOURNEYS = [
+  {
+    title:'Echo — Communication Accuracy & Reach',
+    tag:'Communication',
+    takeaway:'UTF-8 support extends into Echo (lead names with emojis, special characters, and non-English text now render cleanly), sender attribution shows the actual counsellor instead of "NPF Automation", WhatsApp template selection works regardless of profile version, and the multi-college session bug that auto-logged users out is now resolved.',
+    steps:['crm-sender','crm-utf8','crm-wa','crm-echologout']
+  },
+  {
+    title:'Automation: From Reactive Fix to a Richer Action-Node Vocabulary',
+    tag:'Automation',
+    takeaway:'Started with a stage-trigger fix, made flow-building dramatically faster (copy-paste), added Conversion Status as a first-class field, made every automated change traceable, then introduced two new Action Nodes — Opportunity Score and To-Do — turning automation from passive to action-oriented.',
+    steps:['crm-oppapi','crm-copypaste','crm-convstatus','crm-timeline','crm-oppscore','crm-todonode']
+  },
+  {
+    title:'Opportunity Manager — Counsellor Daily Workflow',
+    tag:'Opportunity Manager',
+    takeaway:'Quick Filter removes multi-step Advanced Filter friction for routine views. Opportunity Reassignment keeps lead and opportunity ownership aligned automatically. Together they cut counsellor friction in the module they live in every day.',
+    steps:['crm-quickfilter','crm-oppreassign']
+  },
+  {
+    title:'Webhook & Trigger Standardisation',
+    tag:'Integrations',
+    takeaway:'Two trigger renames + cron resilience built the foundation; the new Opportunity Updated trigger then opened a previously-unavailable real-time integration channel for partners.',
+    steps:['crm-tr1','crm-tr2','crm-cron','crm-oppwh']
+  },
+  {
+    title:'Mio AI — Bulletproofing the Calling Stack',
+    tag:'Mio AI',
+    takeaway:'In one cycle: queue resilience, status sync correctness, reporting accuracy, and the new Bolna extraction framework. Moves Mio AI from "works most of the time" toward production-grade.',
+    steps:['mio-queue','mio-status','mio-time','mio-extract']
+  },
+  {
+    title:'Lead Profile — The User\'s Workspace',
+    tag:'Lead Manager',
+    takeaway:'Personalized Workspace puts layout control in the user\'s hands — for a page where 90% of users spend 70-75% of their day. Earlier sub-stage NA fix on Maestro and the later "&" lead-mapping fix tightened the data layer feeding it.',
+    steps:['crm-personalize','crm-maestro','crm-amp']
+  },
+  {
+    title:'Marketing Channels — Multi-Source Attribution',
+    tag:'Campaign Manager',
+    takeaway:'GCLID-free Google offline tracking + bucket-fix for offline leads in early April; campaign hygiene limits mid-April; then in late April: full Google Lead Ads field mapping with global, column_id-level control, plus Facebook Lead Ads two-layer attribution. End-to-end ad-channel maturity.',
+    steps:['crm-gads','crm-offcamp','crm-camplim','crm-glads','crm-flads','crm-amp']
+  },
+  {
+    title:'Application Manager — Filter & Data Robustness',
+    tag:'Application Manager',
+    takeaway:'Stage handling + multi-select inclusivity + country/state master format + multi-tab edit consistency. Each fix removes a class of "missing data" complaints.',
+    steps:['crm-substage','ap-multi','ap-cs','ap-edit']
+  },
+  {
+    title:'Trust Layer — Privacy & Account Safety',
+    tag:'Security & Compliance',
+    takeaway:'A whole new safety layer in one cycle: backend block/unblock for malicious accounts, email/mobile masking on the candidate-facing portal, and PII masking inside Smart Forms.',
+    steps:['sec-block','sec-sap','sec-sf']
+  }
+];
+
+// ========== CONFIG ==========
+const KIND_META = {
+  feat:{label:'Feature', cls:'feat'},
+  enh: {label:'Enhancement', cls:'enh'},
+  fix: {label:'Fix', cls:'fix'},
+  ux:  {label:'UX Polish', cls:'ux'}
+};
+const MODULE_ORDER = [
+  'Application & Post-Application',
+  'CRM & Marketing',
+  'Mio AI',
+  'App',
+  'Onboarding & Deboarding',
+  'Security & Compliance'
+];
+const MODULE_COLORS = {
+  'Application & Post-Application':'#0ea5e9',
+  'CRM & Marketing':'#6366f1',
+  'Mio AI':'#ec4899',
+  'App':'#14b8a6',
+  'Onboarding & Deboarding':'#f59e0b',
+  'Security & Compliance':'#ef4444'
+};
+const MODULE_ABBR = {
+  'Application & Post-Application':'AP',
+  'CRM & Marketing':'CRM',
+  'Mio AI':'M',
+  'App':'A',
+  'Onboarding & Deboarding':'OB',
+  'Security & Compliance':'S'
+};
+
+const state = { search:'', kind:'all', star:false, date:'all' };
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escapeAttr(s){return escapeHtml(s);}
+function formatDate(iso){const d=new Date(iso);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function moduleStats(items){const s={feat:0,enh:0,fix:0,ux:0,star:0};items.forEach(i=>{s[i.kind]++;if(i.star)s.star++;});return s;}
+function byId(id){return DATA.find(d=>d.id===id);}
+
+function filteredByDate(){
+  return state.date==='all' ? DATA : DATA.filter(d=>d.date===state.date);
+}
+
+function renderSummary(){
+  const grid=document.getElementById('summaryGrid');
+  const scoped=filteredByDate();
+  const total=scoped.length;
+  const k=moduleStats(scoped);
+  // filterAction: {kind:'all|feat|enh|fix|ux', star:true|false}
+  const scopeMeta = state.date==='all' ? '3 release docs · 6 modules' : `Release · ${formatDate(state.date)}`;
+  const cards=[
+    {label:'Total Items',value:total,meta:state.date==='all'?'3 release docs · 6 modules':scopeMeta,filter:{kind:'all',star:false}},
+    {label:'★ Star Deliveries',value:k.star,meta:'Standout shipments',filter:{kind:'all',star:true},isStar:true},
+    {label:'Features',value:k.feat,meta:'Net-new capabilities',filter:{kind:'feat',star:false}},
+    {label:'Enhancements',value:k.enh,meta:'Strengthening existing',filter:{kind:'enh',star:false}},
+    {label:'Fixes',value:k.fix,meta:'Bugs / edge cases',filter:{kind:'fix',star:false}},
+    {label:'UX Polish',value:k.ux,meta:'Visibility / clarity',filter:{kind:'ux',star:false}}
+  ];
+  grid.innerHTML=cards.map((c,i)=>`
+    <div class="summary-card${c.isStar?' is-star':''}" data-card="${i}" role="button" tabindex="0">
+      <div class="label">${c.label}</div>
+      <div class="value">${c.value}</div>
+      <div class="meta">${c.meta}</div>
+    </div>`).join('');
+  document.querySelectorAll('.summary-card').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const c=cards[+el.dataset.card];
+      // Star card → switch to dedicated Star tab
+      if(c.isStar){
+        switchTab('stars');
+        document.getElementById('pane-stars').scrollIntoView({behavior:'smooth',block:'start'});
+        return;
+      }
+      state.kind=c.filter.kind;
+      state.star=c.filter.star;
+      switchTab('all');
+      renderKindFilters();
+      applyFilters();
+      document.getElementById('pane-all').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  // counts on tabs
+  const jc=document.getElementById('journeyCount');
+  const ac=document.getElementById('allCount');
+  const sc=document.getElementById('starCount');
+  if(jc) jc.textContent=JOURNEYS.length;
+  if(ac) ac.textContent=total;
+  if(sc) sc.textContent=k.star;
+}
+
+function renderStarTab(){
+  const stars=filteredByDate().filter(d=>d.star).sort((a,b)=>a.date.localeCompare(b.date));
+  const container=document.getElementById('starTabContainer');
+  if(!stars.length){
+    container.innerHTML=`<div style="padding:30px;text-align:center;color:#9ca3af;font-size:13px;background:white;border:1px dashed #e5e7eb;border-radius:10px">No star deliveries in the selected release.</div>`;
+    return;
+  }
+  const html=stars.map(s=>{
+    const meta=KIND_META[s.kind];
+    return `
+      <div class="star-feature-card">
+        <div class="sf-star">★</div>
+        <div class="sf-meta">${meta.label} · ${formatDate(s.date)} · ${escapeHtml(s.module)}</div>
+        <div class="sf-title">${escapeHtml(s.title)}</div>
+        <div class="sf-desc">${escapeHtml(s.desc)}</div>
+        <div class="sf-tags">
+          <span class="tag ${meta.cls}">${meta.label}</span>
+          <span class="tag" style="background:#fff;color:#92400e;border:1px solid #fcd34d">${escapeHtml(s.sub)}</span>
+        </div>
+        ${s.more?`<div class="sf-more">${s.more}</div>`:''}
+      </div>`;
+  }).join('');
+  container.innerHTML=html;
+}
+
+function switchTab(tabName){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tabName));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+tabName));
+}
+
+function setupTabs(){
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click',()=>switchTab(t.dataset.tab));
+  });
+}
+
+function renderJourneys(){
+  const html=JOURNEYS.map(j=>{
+    const stepsHtml=j.steps.map(stepId=>{
+      const i=byId(stepId);
+      if(!i) return '';
+      const meta=KIND_META[i.kind];
+      return `
+        <div class="journey-step s-${i.kind}">
+          <div class="step-meta">
+            <span>${formatDate(i.date)}</span>
+            <span class="tag ${meta.cls}">${meta.label}</span>
+            <span class="tag" style="background:#f3f4f6;color:#4b5563;font-weight:500;text-transform:none;letter-spacing:0">${escapeHtml(i.sub)}</span>
+            ${i.star?'<span class="tag star">★ STAR</span>':''}
+          </div>
+          <div class="step-title">${escapeHtml(i.title)}</div>
+          <div class="step-desc">${escapeHtml(i.desc)}</div>
+        </div>`;
+    }).join('');
+    return `
+      <div class="journey-card">
+        <div class="journey-header">
+          <div style="flex:1;min-width:0">
+            <div class="journey-title">${escapeHtml(j.title)}</div>
+            <div class="journey-takeaway">${escapeHtml(j.takeaway)}</div>
+          </div>
+          <span class="journey-tag">${escapeHtml(j.tag)}</span>
+        </div>
+        <div class="journey-timeline">${stepsHtml}</div>
+      </div>`;
+  }).join('');
+  document.getElementById('journeyContainer').innerHTML=html;
+}
+
+function renderKindFilters(){
+  const scoped=filteredByDate();
+  const k=moduleStats(scoped);
+  const total=scoped.length;
+  const opts=[
+    {key:'all',label:'All',count:total},
+    {key:'feat',label:'Features',count:k.feat},
+    {key:'enh',label:'Enhancements',count:k.enh},
+    {key:'fix',label:'Fixes',count:k.fix},
+    {key:'ux',label:'UX Polish',count:k.ux}
+  ];
+  const html=opts.map(o=>`<div class="filter-pill ${state.kind===o.key?'active':''}" data-kind="${o.key}">${o.label}<span class="count">${o.count}</span></div>`).join('')
+    + `<div class="filter-pill star-pill ${state.star?'active':''}" data-star="1">★ Star Only<span class="count">${k.star}</span></div>`;
+  document.getElementById('kindFilters').innerHTML=html;
+  document.querySelectorAll('#kindFilters .filter-pill').forEach(el=>{
+    el.addEventListener('click',()=>{
+      if(el.dataset.star){
+        state.star=!state.star;
+      } else {
+        state.kind=el.dataset.kind;
+      }
+      renderKindFilters();
+      applyFilters();
+    });
+  });
+}
+
+function renderModules(){
+  const container=document.getElementById('modulesContainer');
+  const html=MODULE_ORDER.map(modName=>{
+    const items=DATA.filter(i=>i.module===modName);
+    if(!items.length) return '';
+    const stats=moduleStats(items);
+    const color=MODULE_COLORS[modName];
+    const abbr=MODULE_ABBR[modName];
+
+    const subs={};
+    items.forEach(i=>{ if(!subs[i.sub]) subs[i.sub]=[]; subs[i.sub].push(i); });
+    const subNames=Object.keys(subs).sort((a,b)=>subs[b].length-subs[a].length||a.localeCompare(b));
+
+    const chips=subNames.map(s=>`<span class="sub-chip" data-sub="${escapeAttr(s)}">${escapeHtml(s)}<span class="sub-count">${subs[s].length}</span></span>`).join('');
+
+    const subCards=subNames.map(s=>{
+      const subItems=subs[s].sort((a,b)=>a.date.localeCompare(b.date));
+      const itemsHtml=subItems.map(i=>{
+        const meta=KIND_META[i.kind];
+        const moreBtn=i.more?`<button class="more-link" data-toggle="${i.id}">Read full details ▾</button><div class="more-content" id="more-${i.id}">${i.more}</div>`:'';
+        return `
+          <div class="timeline-item kind-${i.kind} ${i.star?'starred':''}" data-search="${escapeAttr((i.title+' '+i.desc+' '+i.sub).toLowerCase())}" data-kind="${i.kind}" data-star="${i.star?'1':'0'}" data-date="${i.date}">
+            <div class="t-date">${formatDate(i.date)}</div>
+            <div class="t-rail"></div>
+            <div class="t-content">
+              <div class="t-title">${i.star?'<span class="star-mark">★</span>':''}${escapeHtml(i.title)}</div>
+              <div class="t-desc">${escapeHtml(i.desc)}</div>
+              <div class="t-tags">
+                <span class="tag ${meta.cls}">${meta.label}</span>
+                ${i.star?`<span class="tag star">★ STAR</span>`:''}
+                ${i.custom?`<span class="tag custom">CUSTOM</span>`:''}
+              </div>
+              ${moreBtn}
+            </div>
+          </div>`;
+      }).join('');
+      const subStats=moduleStats(subItems);
+      const subBadges=[];
+      if(subStats.star) subBadges.push(`<span class="badge-mini b-star">★${subStats.star}</span>`);
+      if(subStats.feat) subBadges.push(`<span class="badge-mini b-feat">${subStats.feat}F</span>`);
+      if(subStats.enh) subBadges.push(`<span class="badge-mini b-enh">${subStats.enh}E</span>`);
+      if(subStats.fix) subBadges.push(`<span class="badge-mini b-fix">${subStats.fix}Fx</span>`);
+      if(subStats.ux) subBadges.push(`<span class="badge-mini b-ux">${subStats.ux}UX</span>`);
+      return `
+        <div class="sub-module collapsed" data-sub="${escapeAttr(s)}">
+          <div class="sub-header">
+            <div class="sub-title">${escapeHtml(s)}</div>
+            <div class="sub-meta">${subBadges.join('')}<span class="chevron">▾</span></div>
+          </div>
+          <div class="sub-body">${itemsHtml}</div>
+        </div>`;
+    }).join('');
+
+    const badges=[];
+    if(stats.star) badges.push(`<span class="badge-mini b-star">★ ${stats.star}</span>`);
+    if(stats.feat) badges.push(`<span class="badge-mini b-feat">${stats.feat} Feat</span>`);
+    if(stats.enh) badges.push(`<span class="badge-mini b-enh">${stats.enh} Enh</span>`);
+    if(stats.fix) badges.push(`<span class="badge-mini b-fix">${stats.fix} Fix</span>`);
+    if(stats.ux) badges.push(`<span class="badge-mini b-ux">${stats.ux} UX</span>`);
+
+    return `
+      <div class="mega-module" data-module="${escapeAttr(modName)}">
+        <div class="mega-header">
+          <div class="mega-title">
+            <span class="mega-icon" style="background:${color}">${abbr}</span>
+            ${escapeHtml(modName)}
+          </div>
+          <div class="mega-meta">
+            <span class="total-count">${items.length} items</span>
+            ${badges.join('')}
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="mega-body">
+          <div class="sub-map">${chips}</div>
+          ${subCards}
+        </div>
+      </div>`;
+  }).join('');
+  container.innerHTML=html;
+
+  document.querySelectorAll('.mega-header').forEach(h=>{
+    h.addEventListener('click',()=>h.parentElement.classList.toggle('collapsed'));
+  });
+  document.querySelectorAll('.sub-header').forEach(h=>{
+    h.addEventListener('click',e=>{
+      e.stopPropagation();
+      h.parentElement.classList.toggle('collapsed');
+    });
+  });
+  document.querySelectorAll('.sub-chip').forEach(c=>{
+    c.addEventListener('click',e=>{
+      e.stopPropagation();
+      const subName=c.dataset.sub;
+      const mega=c.closest('.mega-module');
+      mega.querySelectorAll('.sub-chip').forEach(x=>x.classList.toggle('active',x===c));
+      mega.querySelectorAll('.sub-module').forEach(sm=>{
+        if(sm.dataset.sub===subName){
+          sm.classList.remove('collapsed');
+          sm.scrollIntoView({behavior:'smooth',block:'nearest'});
+        }
+      });
+    });
+  });
+  document.querySelectorAll('.more-link').forEach(b=>{
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
+      const id=b.dataset.toggle;
+      const content=document.getElementById('more-'+id);
+      const isOpen=content.classList.toggle('open');
+      b.innerHTML=isOpen?'Hide details ▴':'Read full details ▾';
+    });
+  });
+}
+
+function applyFilters(){
+  const q=state.search.toLowerCase().trim();
+  const k=state.kind;
+  const starOnly=state.star;
+  const dt=state.date;
+  const anyFilterActive=q||starOnly||k!=='all'||dt!=='all';
+  document.querySelectorAll('.mega-module').forEach(mega=>{
+    let megaVisible=0;
+    mega.querySelectorAll('.sub-module').forEach(sub=>{
+      let subVisible=0;
+      sub.querySelectorAll('.timeline-item').forEach(item=>{
+        const matchesSearch=!q||item.dataset.search.includes(q);
+        const matchesKind=k==='all'||item.dataset.kind===k;
+        const matchesStar=!starOnly||item.dataset.star==='1';
+        const matchesDate=dt==='all'||item.dataset.date===dt;
+        const visible=matchesSearch&&matchesKind&&matchesStar&&matchesDate;
+        item.classList.toggle('hidden',!visible);
+        if(visible) subVisible++;
+      });
+      sub.style.display=subVisible===0?'none':'';
+      if(subVisible>0&&anyFilterActive) sub.classList.remove('collapsed');
+      megaVisible+=subVisible;
+    });
+    mega.style.display=megaVisible===0?'none':'';
+    if(megaVisible>0&&anyFilterActive) mega.classList.remove('collapsed');
+  });
+}
+
+document.getElementById('searchBox').addEventListener('input',e=>{
+  state.search=e.target.value;
+  applyFilters();
+});
+document.getElementById('dateFilter').addEventListener('change',e=>{
+  state.date=e.target.value;
+  renderSummary();
+  renderKindFilters();
+  renderStarTab();
+  applyFilters();
+});
+
+renderSummary();
+renderStarTab();
+renderJourneys();
+renderKindFilters();
+renderModules();
+setupTabs();
+</script>
+</body>
+</html>
